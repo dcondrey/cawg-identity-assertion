@@ -215,6 +215,41 @@
                         "uri",
                         "verifiedAt"
                       ]
+                    },
+                    "else": {
+                      "if": {
+                        "properties": {
+                          "type": {
+                            "const": "cawg.ai_agent"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "name": {
+                            "$ref": "#/definitions/nonEmptyString"
+                          },
+                          "uri": {
+                            "$ref": "#/definitions/nonEmptyUri"
+                          },
+                          "provider": {
+                            "$ref": "#/definitions/identifiableObject"
+                          },
+                          "verifiedAt": {
+                            "$ref": "#/definitions/nonEmptyString",
+                            "format": "date-time"
+                          },
+                          "method": {
+                            "$ref": "#/definitions/nonEmptyString"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "uri",
+                          "provider",
+                          "verifiedAt"
+                        ]
+                      }
                     }
                   }
                 }

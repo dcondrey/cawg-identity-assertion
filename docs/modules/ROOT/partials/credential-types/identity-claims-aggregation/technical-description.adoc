@@ -125,6 +125,9 @@ This could be a professional organization or an employment relationship.
 | `cawg.crypto_wallet`
 | The _<<_named_actor,named actor>>_ has demonstrated control over an account (typically a crypto-wallet) hosted by the _<<_identity_provider,identity provider>>._
 
+| `cawg.ai_agent`
+| The _<<_named_actor,named actor>>_ is an autonomous software or AI agent, and the _<<_identity_provider,identity provider>>_ is attesting to the organization that operates the agent and stands accountable for its operation.
+
 |=======================
 
 Other string values MAY be used in `verifiedIdentities[?].type`, subject to restrictions described in xref:_labels[xrefstyle=full].
@@ -136,6 +139,8 @@ The `verifiedIdentities[?].name` property MAY be present.
 If present, it MUST NOT be empty and must be a string defining the _<<_named_actor,named actor’s>>_ name as understood by the _<<_identity_provider,identity provider>>._
 
 If the `type` of this verified identity is `cawg.document_verification`, the `verifiedIdentities[?].name` property MUST be present and MUST exactly match the name found on the identity documents.
+
+If the `type` of this verified identity is `cawg.ai_agent`, the `verifiedIdentities[?].name` property MUST be present and MUST be the name of the agent as understood by the _<<_identity_provider,identity provider>>._
 
 [#ica-vc-credentialsubject-verifiedidentity-username]
 ====== User name
@@ -162,6 +167,8 @@ If present, it must be a valid URI which is the primary point of contact for the
 If the `type` of this verified identity is `cawg.web_site`, the `verifiedIdentities[?].uri` property MUST be present and must be the primary web URI for the _<<_named_actor,named actor’s>>_ web site as validated by the _<<_identity_claims_aggregator,identity claims aggregator>>._
 
 If the `type` of this verified identity is `cawg.social_media`, it is RECOMMENDED that the `verifiedIdentities[?].uri` be the primary web URI for the _<<_named_actor,named actor’s>>_ social media account.
+
+If the `type` of this verified identity is `cawg.ai_agent`, the `verifiedIdentities[?].uri` property MUST be present and MUST be the agent’s canonical, dereferenceable URI (for example, the stable home or identity page for the agent, such as the document backing its `did:web` identifier).
 
 IMPORTANT: The presence of the `verifiedIdentities[?].uri` property SHOULD NOT be construed as a representation that the entirety of content available at any future time at that URI is attested to by the _<<_named_actor,named actor>>,_ but rather that there was a demonstrable relationship between the _<<_named_actor,named actor>>_ and the URI at the stated time of verification.
 (See xref:ica-vc-credentialsubject-verifiedidentity-verifiedat[].)
@@ -246,6 +253,9 @@ It is RECOMMENDED that this resolve to a xref:_w3c_decentralized_identifier_docu
 Identity provider name::
 The `verifiedIdentities[?].provider.name` MUST be present and MUST be a _<<_natural_language_string,natural language string>>._
 The `verifiedIdentities[?].provider.name` property is the name of the _<<_identity_provider,identity provider>>._
+
+If the `type` of this verified identity is `cawg.ai_agent`, the `verifiedIdentities[?].provider` object identifies the organization that operates the agent and stands accountable for its operation.
+As for all types, dereferencing `verifiedIdentities[?].provider.id` proves the authenticity of the _<<_identity_provider,identity provider>>_ (the operator), not of the agent itself.
 
 ===== Binding to C2PA asset
 
